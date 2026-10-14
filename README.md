@@ -1,6 +1,6 @@
-# Bruma
+# Meeple Market
 
-Tienda online de café de especialidad. Este repositorio es la estructura base del e-commerce: el proyecto está creado con React y Vite, limpio y listo para sumar componentes, productos, rutas, carrito y checkout en las próximas entregas.
+Tienda online de juegos de mesa. Este repositorio es la estructura base del e-commerce: el proyecto está creado con React y Vite, limpio y listo para sumar componentes, productos, rutas, carrito y checkout en las próximas entregas.
 
 ## Tecnologías
 
