@@ -1,16 +1,26 @@
-# React + Vite
+# Bruma
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+Tienda online de café de especialidad. Este repositorio es la estructura base del e-commerce: el proyecto está creado con React y Vite, limpio y listo para sumar componentes, productos, rutas, carrito y checkout en las próximas entregas.
 
-Currently, two official plugins are available:
+## Tecnologías
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+- React 19
+- Vite
+- JavaScript
 
-## React Compiler
+## Cómo ejecutarlo
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+1. Clonar el repositorio.
+2. Instalar las dependencias:
 
-## Expanding the Oxlint configuration
+```bash
+npm install
+```
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and Oxlint's TypeScript related rules in your project.
+3. Iniciar la aplicación:
+
+```bash
+npm run dev
+```
+
+4. Abrir en el navegador la dirección que muestra la terminal. Por defecto es http://localhost:5173.

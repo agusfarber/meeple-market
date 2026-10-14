@@ -1,0 +1,124 @@
+Pre-entrega: Estructura base del proyecto e-commerce en React 19
+
+Llegamos al final del primer módulo. Hasta ahora se exploraron los fundamentos de React, se configuró el entorno de trabajo con Vite y se conoció cómo se organiza una aplicación moderna.
+
+Es momento de pasar de la teoría a la práctica y construir la base de lo que será el Proyecto Final: un e-commerce desarrollado con React.
+
+Este checkpoint comprueba que las herramientas principales del proyecto —Node.js, Vite y Git— están correctamente configuradas y que la estructura inicial está preparada para crecer durante las próximas entregas.
+
+Qué se retoma de la cadena
+Este es el primer checkpoint oficial del programa, por lo que no se retoman entregas anteriores. En esta instancia se consolidan los ejercicios y conceptos trabajados durante las unidades del primer módulo.
+
+Dentro del roadmap del Proyecto Final, esta entrega representa el punto de partida: la creación del repositorio y de la estructura técnica donde posteriormente se incorporarán los componentes, productos, rutas, carrito de compras, checkout y conexión con Firebase.
+
+Qué se construye en este checkpoint
+Crear y publicar la estructura inicial del proyecto e-commerce en React.
+
+Todavía no se espera una aplicación con funcionalidades complejas. El objetivo es que el proyecto esté correctamente creado con Vite, limpio, organizado, ejecutándose sin errores y publicado en un repositorio público de GitHub.
+
+Qué se entrega
+Un solo enlace: el del repositorio público de GitHub. No se entregan PDF, documentos ni capturas.
+
+En ese repositorio se tiene que ver:
+
+- El proyecto creado con Vite (React + JavaScript) y subido desde la carpeta raíz: al abrir el repositorio aparecen directamente package.json, vite.config.js, index.html, .gitignore y src/, sin carpetas intermedias y sin node_modules.
+- La app limpia: sin logos, contador ni estilos de ejemplo de Vite. App.jsx muestra solo un título con el nombre del e-commerce.
+- La carpeta src/components, con al menos un archivo adentro (Git no sube carpetas vacías).
+- Al menos 3 commits con mensajes claros y un README.md con nombre del proyecto, descripción, tecnologías y cómo ejecutarlo.
+- Que se ejecute sin errores con npm install y npm run dev.
+
+Instrucciones
+
+1. Creación del proyecto
+El proyecto debe estar creado con Vite utilizando:
+- Framework: React
+- Variant: JavaScript
+
+El nombre del proyecto debe ser descriptivo y estar relacionado con la temática del e-commerce.
+Evitar nombres genéricos como: react, vite, proyecto, trabajo-final.
+
+2. Limpieza del proyecto
+La aplicación debe estar limpia del contenido de ejemplo que incluye Vite por defecto.
+No deben quedar logos de Vite o React, contador inicial, botones o tarjetas de ejemplo, imágenes que no se utilizarán ni estilos predeterminados que no formen parte del proyecto.
+El componente App.jsx debe renderizar una estructura simple y propia, por ejemplo un título con el nombre del e-commerce.
+En esta etapa todavía no es necesario implementar productos, rutas, carrito ni otras funcionalidades avanzadas.
+
+3. Estructura inicial
+Dentro de src debe existir una carpeta llamada components.
+La estructura inicial debe incluir, como mínimo:
+- src/
+- src/components/
+- App.jsx
+- main.jsx
+
+La carpeta components debe tener al menos un archivo (por ejemplo Header.jsx, o un archivo .gitkeep).
+
+4. Repositorio público de GitHub
+El proyecto debe estar publicado en un repositorio público de GitHub.
+Al abrir el repositorio deben visualizarse directamente:
+- package.json
+- vite.config.js
+- index.html
+- .gitignore
+- src/
+- public/
+
+El proyecto debe subirse desde su carpeta raíz, sin una carpeta adicional innecesaria.
+
+5. Buenas prácticas
+La carpeta node_modules no debe estar incluida en el repositorio. Debe quedar excluida mediante .gitignore.
+Tampoco deben subirse archivos temporales, configuraciones locales o información sensible.
+No agregar librerías, scripts externos ni fuentes directamente en index.html. Las dependencias deben instalarse mediante npm e importarse dentro del proyecto cuando sean necesarias.
+
+6. Historial de commits
+El repositorio debe incluir al menos tres commits que representen avances concretos del proyecto.
+Los mensajes deben ser claros y describir los cambios realizados. Por ejemplo:
+- Creación inicial del proyecto con Vite.
+- Limpieza del contenido predeterminado.
+- Creación de la estructura de componentes.
+
+Evitar subir todo el proyecto mediante un único commit.
+
+7. Archivo README
+El repositorio debe incluir un archivo README.md con:
+- Nombre del e-commerce.
+- Breve descripción del proyecto.
+- Tecnologías utilizadas.
+- Instrucciones para instalar y ejecutar la aplicación.
+
+8. Ejecución del proyecto
+El proyecto debe poder descargarse, instalarse y ejecutarse localmente sin errores mediante:
+- npm install
+- npm run dev
+
+Antes de entregar, comprobar que la aplicación se abra correctamente en el navegador.
+
+Entrega
+Entregar únicamente el enlace directo al repositorio público de GitHub.
+Ejemplo: https://github.com/usuario/nombre-del-proyecto
+
+Antes de enviar, verificar que:
+- El enlace funcione correctamente.
+- El repositorio esté configurado como público.
+- El proyecto esté subido desde su carpeta raíz.
+- Se visualicen directamente package.json, vite.config.js, index.html, .gitignore y src.
+- No esté incluida la carpeta node_modules.
+- La aplicación esté limpia del contenido predeterminado de Vite.
+- Exista la carpeta src/components.
+- El repositorio tenga al menos tres commits claros.
+- Se incluya un archivo README.md.
+- El proyecto pueda ejecutarse con npm install y npm run dev.
+
+No se aceptan archivos PDF, capturas de pantalla ni repositorios privados como reemplazo del enlace solicitado.
+
+Criterios de evaluación
+Porcentaje mínimo para aprobar: 70%.
+
+1. Configuración inicial del proyecto con Vite y React 19 — 50%
+Evalúa si el proyecto fue creado correctamente con Vite usando la plantilla de React en JavaScript, si se instalaron las dependencias y si la aplicación corre en entorno local sin errores bloqueantes.
+
+2. Limpieza de archivos y estructura base en src — 25%
+Evalúa la organización inicial del código: eliminación del contenido de ejemplo de Vite (logos, contador, estilos predeterminados), App.jsx limpio mostrando solo un título simple del e-commerce, y la carpeta src/components creada con al menos un archivo.
+
+3. Entrega y configuración del repositorio en GitHub — 25%
+Evalúa que el enlace lleve a un repositorio público de GitHub subido desde la carpeta raíz, con los archivos principales visibles (package.json, vite.config.js, index.html, .gitignore y src) y sin la carpeta node_modules. Además, que tenga al menos 3 commits con mensajes descriptivos y un README.md con nombre, descripción, tecnologías e instrucciones de ejecución.
