@@ -11,11 +11,7 @@ function Item({ product }) {
       <div className="item-card-cuerpo">
         <p className="item-card-categoria">{product.category}</p>
         <h2>{product.name}</h2>
-        <p>{product.description}</p>
-        <div className="item-card-pie">
-          <strong>{precio.format(product.price)}</strong>
-          <span>Stock: {product.stock}</span>
-        </div>
+        <strong className="item-card-precio">{precio.format(product.price)}</strong>
       </div>
     </article>
   )
