@@ -1,10 +1,12 @@
-import Header from './components/Header.jsx'
+import Navbar from "./components/Navbar"
+import ItemListContainer from "./components/ItemListContainer"
 
 function App() {
   return (
-    <Header>
-      <h1>Meeple Market</h1>
-    </Header>
+    <>
+      <Navbar />
+      <ItemListContainer greeting="¡Bienvenidos a Meeple Market!" />
+    </>
   )
 }
 
