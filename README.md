@@ -1,53 +1,95 @@
 # Meeple Market
 
-Tienda online de juegos de mesa. Este repositorio es el e-commerce del proyecto final: tiene el layout, el catálogo, el detalle, la navegación y un carrito compartido en toda la app.
+Tienda online de juegos de mesa. El catálogo y las órdenes viven en Cloud Firestore. El ingreso es con email y contraseña, y solo una sesión iniciada puede confirmar una compra.
 
-## Catálogo
+## Firebase
 
-Los productos no están escritos en el JSX. Viven en `src/mock/asyncMock.js`. La función `getProducts` devuelve una promesa que, a los 2 segundos, resuelve un array con `id`, `name`, `price`, `category`, `img`, `stock` y `description`.
+La conexión está en `src/firebase/config.js`. Exporta `db` (Firestore) y `auth` (Authentication). Los datos de la cuenta se leen de variables de entorno. El archivo `.env` no se sube al repositorio.
 
-`ItemListContainer` pide esos datos con `useEffect`. El array de dependencias incluye el `id` de la URL. En `/` no hay id y muestra todos los productos. En `/category/:id` filtra por esa categoría, por ejemplo `/category/estrategia`. El mismo componente sirve para las dos vistas. Mientras la promesa no resuelve, la pantalla muestra «Cargando productos...». Cuando llegan, los guarda en el estado `items` y se los pasa a `ItemList`. Ese componente recorre el array con `.map()` y renderiza un `Item` por producto, usando `product.id` como `key`. `Item` muestra la card resumida y un enlace a `/item/:id`.
+Colecciones:
 
-## Detalle
+- `products`: el catálogo. Cada documento usa el id que genera Firebase.
+- `orders`: las compras. Solo un usuario autenticado puede crear una, y el `userId` tiene que ser el suyo. Las reglas están en `firestore.rules`.
 
-`getProductById`, en `src/services/getProductById.js`, recibe un id y devuelve una promesa. A los 500 ms busca ese id en el mismo array del catálogo: si lo encuentra, resuelve con el producto; si no, rechaza. El id no está escrito dentro de la función.
+Documento de producto:
 
-`ItemDetailContainer` lee el id con `useParams` desde `/item/:id`, ejecuta esa promesa en un `useEffect` y guarda el producto en estado. Mientras llega, muestra «Cargando...». Después se lo pasa a `ItemDetail`, que arma la ficha completa: imagen, nombre, precio, categoría, descripción y stock. Ahí se reutiliza `ItemCount`, que recibe el stock del producto. El contador no baja de 0 ni supera el stock.
+```json
+{
+  "name": "Catan",
+  "description": "Colonizá la isla, negociá recursos y llegá primero a 10 puntos.",
+  "price": 45990,
+  "category": "familiares",
+  "img": "/productos/catan.svg",
+  "stock": 8
+}
+```
 
-## Navegación
+`category` va en minúscula: `estrategia`, `familiares`, `party` o `cooperativos`. `price` y `stock` son números. `img` es la ruta de la imagen dentro de `public/`.
 
-`react-router-dom` envuelve la app con `BrowserRouter`. `Layout` deja fijos el `Navbar` y el `Footer`, y cambia solo el contenido con `Outlet`. Las rutas son `/`, `/category/:id`, `/item/:id` y una ruta `*` para las direcciones que no existen. Los enlaces internos usan `NavLink` y `Link`, así la página no se recarga.
+Documento de orden:
 
-## Carrito
+```json
+{
+  "userId": "uid de Firebase Auth",
+  "userEmail": "persona@email.com",
+  "buyer": {
+    "nombre": "Ada Lovelace",
+    "telefono": "1112345678",
+    "direccion": "Calle 123",
+    "ciudad": "Buenos Aires"
+  },
+  "items": [
+    { "id": "id del documento", "name": "Catan", "price": 45990, "quantity": 1 }
+  ],
+  "total": 45990,
+  "createdAt": "serverTimestamp()"
+}
+```
 
-El carrito vive en `src/context/CartContext.jsx`. `CartProvider` envuelve la aplicación y guarda un array. `useCart` es el hook para leerlo desde cualquier página.
+`ItemListContainer` pide los productos con `getDocs`. Si la URL es `/category/:id`, la consulta usa `query` y `where` sobre `category`. `ItemDetailContainer` pide un solo documento con `doc` y `getDoc`, usando el id de la URL.
 
-`addItem` suma la cantidad si el producto ya está, y si no, lo agrega. Nunca modifica el array original: usa `.map()`, `.filter()` y copias con spread. `removeItem` saca un juego por id y `clear` vacía el carrito. `totalItems` y `totalPrice` se calculan a partir del array.
+## Sesión y checkout
 
-En la ficha, `ItemCount` elige una cantidad que no pasa el stock que queda y el botón Agregar llama a `addItem`. El ícono del navbar muestra esa cantidad y lleva a `/cart`. Si el carrito está vacío, la página lo dice y ofrece volver al catálogo. Si tiene juegos, lista cantidad, precio, subtotal y total, y permite eliminar uno o vaciar todo.
+`AuthContext` guarda el usuario actual. El registro, el ingreso y el cierre de sesión pasan por Firebase Authentication. `onAuthStateChanged` mantiene la sesión al recargar. Con una sesión abierta, la barra muestra el email y el botón Salir.
+
+`/checkout` muestra el login si no hay sesión. Con sesión y carrito, muestra el formulario de entrega. Al confirmar, guarda la orden con `addDoc` y `serverTimestamp`, muestra el id y recién ahí vacía el carrito. Un carrito vacío vuelve al catálogo.
+
+## Catálogo en pantalla
+
+`ItemList` recorre los productos con `.map()` y `Item` muestra la card. El detalle usa `ItemDetail` e `ItemCount`. El carrito sigue en `CartContext`: suma cantidades sin duplicar y no modifica el array original.
 
 ## Componentes
 
-- `Layout`: marco de todas las páginas, con navbar, contenido y footer.
-- `Navbar`: marca, categorías de juegos y carrito. Cada categoría apunta a `/category/:id`.
-- `CartWidget`: ícono que muestra la cantidad real del carrito y enlaza a `/cart`.
-- `Cart`: página del pedido, vacía o con el listado y el total.
-- `Footer`: pie visible en todas las rutas.
-- `ItemListContainer`: listado completo o filtrado por la categoría de la URL.
-- `ItemList`: recibe `items` por props y arma el listado.
-- `Item`: card resumida, con imagen, nombre, categoría y precio.
-- `ItemDetailContainer`: pide el producto cuyo id viene en `/item/:id`.
-- `NotFound`: página para una URL que no existe.
-- `ItemDetail`: ficha completa del producto.
-- `ItemCount`: cantidad elegida, entre 0 y el stock que todavía se puede agregar.
-- `CartProvider`: estado global del carrito.
+- `Layout`: navbar, contenido y footer en todas las rutas.
+- `Navbar`: marca, categorías, sesión y carrito.
+- `CartWidget`: cantidad del carrito y enlace a `/cart`.
+- `Cart`: pedido vacío o con el listado y el total.
+- `Checkout`: login o formulario de compra, según la sesión.
+- `AuthForm`: registro e ingreso.
+- `ItemListContainer` e `ItemDetailContainer`: leen Firestore.
+- `Item`, `ItemList`, `ItemDetail` e `ItemCount`: muestran los datos.
+- `AuthProvider` y `CartProvider`: estado global de la sesión y del carrito.
 
 ## Tecnologías
 
 - React 19
 - React Router 7
+- Firebase: Cloud Firestore y Authentication
 - Vite
 - JavaScript
+
+## Variables de entorno
+
+Copiá `.env.example` a `.env` y completá los valores de la app web de Firebase:
+
+- `VITE_FIREBASE_API_KEY`
+- `VITE_FIREBASE_AUTH_DOMAIN`
+- `VITE_FIREBASE_PROJECT_ID`
+- `VITE_FIREBASE_STORAGE_BUCKET`
+- `VITE_FIREBASE_MESSAGING_SENDER_ID`
+- `VITE_FIREBASE_APP_ID`
+
+En la consola de Firebase hay que activar Firestore, activar Authentication con email y contraseña, publicar las reglas de `firestore.rules` y cargar los productos en la colección `products`.
 
 ## Cómo ejecutarlo
 
@@ -58,10 +100,11 @@ En la ficha, `ItemCount` elige una cantidad que no pasa el stock que queda y el 
 npm install
 ```
 
-3. Iniciar la aplicación:
+3. Crear el archivo `.env` como indica la sección anterior.
+4. Iniciar la aplicación:
 
 ```bash
 npm run dev
 ```
 
-4. Abrir en el navegador la dirección que muestra la terminal. Por defecto es http://localhost:5173.
+5. Abrir en el navegador la dirección que muestra la terminal. Por defecto es http://localhost:5173.

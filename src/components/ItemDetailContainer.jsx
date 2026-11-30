@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react"
 import { useParams } from "react-router-dom"
-import { getProductById } from "../services/getProductById"
+import { getProductById } from "../services/products"
 import ItemDetail from "./ItemDetail"
 
 function ItemDetailContainer() {
@@ -14,7 +14,7 @@ function ItemDetailContainer() {
 
     getProductById(id)
       .then((productoEncontrado) => setProducto(productoEncontrado))
-      .catch((err) => setError(err.message))
+      .catch((err) => setError(err.message || "No se pudo cargar el producto."))
   }, [id])
 
   if (error) {

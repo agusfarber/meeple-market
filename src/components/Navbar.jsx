@@ -1,9 +1,12 @@
 import { NavLink } from "react-router-dom"
 import CartWidget from "./CartWidget"
+import { useAuth } from "../context/AuthContext"
 
 const categorias = ["Estrategia", "Familiares", "Party", "Cooperativos"]
 
 function Navbar() {
+  const { user, loading, logout } = useAuth()
+
   return (
     <header className="navbar">
       <NavLink to="/" end className="navbar-marca">
@@ -25,7 +28,20 @@ function Navbar() {
         </ul>
       </nav>
 
-      <CartWidget />
+      <div className="navbar-acciones">
+        {!loading &&
+          (user ? (
+            <>
+              <span className="navbar-email">{user.email}</span>
+              <button type="button" className="navbar-salir" onClick={logout}>
+                Salir
+              </button>
+            </>
+          ) : (
+            <NavLink to="/login">Ingresar</NavLink>
+          ))}
+        <CartWidget />
+      </div>
     </header>
   )
 }

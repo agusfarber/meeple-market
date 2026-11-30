@@ -47,7 +47,7 @@ function Cart() {
         <button type="button" onClick={clear}>
           Vaciar carrito
         </button>
-        <button type="button">Finalizar compra</button>
+        <Link to="/checkout">Finalizar compra</Link>
       </div>
     </section>
   )
