@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400">
+  <rect width="640" height="400" fill="#3d4f3a"/>
+  <rect x="210" y="90" width="110" height="110" fill="#e7d7b1"/>
+  <rect x="320" y="90" width="110" height="110" fill="#8ea36a"/>
+  <rect x="265" y="200" width="110" height="110" fill="#c45c26"/>
+  <text x="320" y="360" text-anchor="middle" fill="#f6f1e7" font-family="system-ui,sans-serif" font-size="32">Carcassonne</text>
+</svg>

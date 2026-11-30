@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400">
+  <rect width="640" height="400" fill="#1e4d6b"/>
+  <ellipse cx="320" cy="180" rx="120" ry="46" fill="#e2a84a"/>
+  <ellipse cx="250" cy="150" rx="70" ry="28" fill="#f6f1e7" transform="rotate(-18 250 150)"/>
+  <ellipse cx="400" cy="155" rx="78" ry="30" fill="#d7c4a3" transform="rotate(16 400 155)"/>
+  <text x="320" y="330" text-anchor="middle" fill="#f6f1e7" font-family="system-ui,sans-serif" font-size="36">Wingspan</text>
+</svg>
