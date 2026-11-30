@@ -1,11 +1,24 @@
+import { Link } from "react-router-dom"
+import { useCart } from "../context/CartContext"
+
 function CartWidget() {
+  const { totalItems } = useCart()
+
   return (
-    <span className="cart-widget" aria-label="Carrito con 3 productos">
+    <Link
+      className="cart-widget"
+      to="/cart"
+      aria-label={
+        totalItems > 0
+          ? `Carrito con ${totalItems} productos`
+          : "Carrito vacío"
+      }
+    >
       <span className="cart-widget-icono" aria-hidden="true">
         🛒
       </span>
-      <b className="cart-widget-cantidad">3</b>
-    </span>
+      {totalItems > 0 && <b className="cart-widget-cantidad">{totalItems}</b>}
+    </Link>
   )
 }
 
