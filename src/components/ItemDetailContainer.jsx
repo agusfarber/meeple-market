@@ -1,8 +1,10 @@
 import { useEffect, useState } from "react"
+import { useParams } from "react-router-dom"
 import { getProductById } from "../services/getProductById"
 import ItemDetail from "./ItemDetail"
 
-function ItemDetailContainer({ productId }) {
+function ItemDetailContainer() {
+  const { id } = useParams()
   const [producto, setProducto] = useState(null)
   const [error, setError] = useState(null)
 
@@ -10,10 +12,10 @@ function ItemDetailContainer({ productId }) {
     setProducto(null)
     setError(null)
 
-    getProductById(productId)
+    getProductById(id)
       .then((productoEncontrado) => setProducto(productoEncontrado))
       .catch((err) => setError(err.message))
-  }, [productId])
+  }, [id])
 
   if (error) {
     return <p className="catalogo-estado">{error}</p>

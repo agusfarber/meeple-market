@@ -1,3 +1,4 @@
+import { NavLink } from "react-router-dom"
 import CartWidget from "./CartWidget"
 
 const categorias = ["Estrategia", "Familiares", "Party", "Cooperativos"]
@@ -5,15 +6,20 @@ const categorias = ["Estrategia", "Familiares", "Party", "Cooperativos"]
 function Navbar() {
   return (
     <header className="navbar">
-      <a className="navbar-marca" href="#">
+      <NavLink to="/" end className="navbar-marca">
         Meeple Market
-      </a>
+      </NavLink>
 
       <nav aria-label="Categorías">
         <ul className="navbar-categorias">
           {categorias.map((categoria) => (
             <li key={categoria}>
-              <a href="#">{categoria}</a>
+              <NavLink
+                to={`/category/${categoria.toLowerCase()}`}
+                className={({ isActive }) => (isActive ? "activa" : undefined)}
+              >
+                {categoria}
+              </NavLink>
             </li>
           ))}
         </ul>
