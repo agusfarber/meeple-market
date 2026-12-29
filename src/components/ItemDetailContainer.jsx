@@ -1,31 +1,58 @@
 import { useEffect, useState } from "react"
-import { useParams } from "react-router-dom"
-import { getProductById } from "../services/products"
+import { Link, useParams } from "react-router-dom"
+import { getProductById, ProductNotFoundError } from "../services/products"
 import ItemDetail from "./ItemDetail"
+import Loader from "./Loader"
 
 function ItemDetailContainer() {
   const { id } = useParams()
-  const [producto, setProducto] = useState(null)
-  const [error, setError] = useState(null)
+  // Se guarda para qué id es la respuesta: si no coincide con el de la URL,
+  // todavía se está cargando.
+  const [resultado, setResultado] = useState({ id: null, producto: null, error: null })
 
   useEffect(() => {
-    setProducto(null)
-    setError(null)
+    let activo = true
 
     getProductById(id)
-      .then((productoEncontrado) => setProducto(productoEncontrado))
-      .catch((err) => setError(err.message || "No se pudo cargar el producto."))
+      .then((producto) => {
+        if (activo) setResultado({ id, producto, error: null })
+      })
+      .catch((err) => {
+        if (!activo) return
+        setResultado({
+          id,
+          producto: null,
+          error:
+            err instanceof ProductNotFoundError
+              ? err.message
+              : "No se pudo cargar el producto. Probá recargar la página.",
+        })
+      })
+
+    return () => {
+      activo = false
+    }
   }, [id])
 
-  if (error) {
-    return <p className="catalogo-estado">{error}</p>
+  if (resultado.id !== id) {
+    return <Loader texto="Cargando producto..." />
   }
 
-  if (!producto) {
-    return <p className="catalogo-estado">Cargando...</p>
+  if (resultado.error) {
+    return (
+      <section className="item-list-container">
+        <h1>Producto no disponible</h1>
+        <div className="catalogo-estado">
+          <p className="mensaje-error">{resultado.error}</p>
+          <Link className="boton" to="/">
+            Volver al catálogo
+          </Link>
+        </div>
+      </section>
+    )
   }
 
-  return <ItemDetail producto={producto} />
+  return <ItemDetail producto={resultado.producto} />
 }
 
 export default ItemDetailContainer

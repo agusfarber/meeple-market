@@ -1,6 +1,16 @@
-import { createContext, useContext, useState } from "react"
+import { createContext, useContext, useEffect, useState } from "react"
 
 const CartContext = createContext(null)
+const STORAGE_KEY = "meeple-market-cart"
+
+function leerCarritoGuardado() {
+  try {
+    const guardado = JSON.parse(localStorage.getItem(STORAGE_KEY))
+    return Array.isArray(guardado) ? guardado : []
+  } catch {
+    return []
+  }
+}
 
 export function useCart() {
   const context = useContext(CartContext)
@@ -13,7 +23,13 @@ export function useCart() {
 }
 
 export function CartProvider({ children }) {
-  const [cart, setCart] = useState([])
+  // El carrito arranca con lo guardado en localStorage, así no se pierde
+  // si el usuario recarga la página o inicia sesión en medio de la compra.
+  const [cart, setCart] = useState(leerCarritoGuardado)
+
+  useEffect(() => {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(cart))
+  }, [cart])
 
   const addItem = (item, quantity) => {
     if (quantity <= 0) return
@@ -22,8 +38,7 @@ export function CartProvider({ children }) {
       const existe = prev.find((product) => product.id === item.id)
 
       if (existe) {
-        const tope = item.stock ?? existe.quantity + quantity
-        const quantityActualizada = Math.min(existe.quantity + quantity, tope)
+        const quantityActualizada = Math.min(existe.quantity + quantity, item.stock)
 
         return prev.map((product) =>
           product.id === item.id
@@ -32,9 +47,7 @@ export function CartProvider({ children }) {
         )
       }
 
-      const tope = item.stock ?? quantity
-
-      return [...prev, { ...item, quantity: Math.min(quantity, tope) }]
+      return [...prev, { ...item, quantity: Math.min(quantity, item.stock) }]
     })
   }
 
@@ -48,6 +61,9 @@ export function CartProvider({ children }) {
 
   const isInCart = (id) => cart.some((product) => product.id === id)
 
+  const getQuantity = (id) =>
+    cart.find((product) => product.id === id)?.quantity ?? 0
+
   const totalItems = cart.reduce((acc, product) => acc + product.quantity, 0)
   const totalPrice = cart.reduce(
     (acc, product) => acc + product.price * product.quantity,
@@ -56,7 +72,16 @@ export function CartProvider({ children }) {
 
   return (
     <CartContext.Provider
-      value={{ cart, addItem, removeItem, clear, isInCart, totalItems, totalPrice }}
+      value={{
+        cart,
+        addItem,
+        removeItem,
+        clear,
+        isInCart,
+        getQuantity,
+        totalItems,
+        totalPrice,
+      }}
     >
       {children}
     </CartContext.Provider>

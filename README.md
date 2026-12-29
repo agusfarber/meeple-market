@@ -52,7 +52,9 @@ Documento de orden:
 
 `AuthContext` guarda el usuario actual. El registro, el ingreso y el cierre de sesión pasan por Firebase Authentication. `onAuthStateChanged` mantiene la sesión al recargar. Con una sesión abierta, la barra muestra el email y el botón Salir.
 
-`/checkout` muestra el login si no hay sesión. Con sesión y carrito, muestra el formulario de entrega. Al confirmar, guarda la orden con `addDoc` y `serverTimestamp`, muestra el id y recién ahí vacía el carrito. Un carrito vacío vuelve al catálogo.
+`/checkout` usa renderizado condicional: sin sesión muestra el login (con enlace al registro, que vuelve al checkout); con sesión muestra el formulario de entrega y el resumen. El formulario valida los campos obligatorios. Al confirmar, guarda la orden con `addDoc` y `serverTimestamp`, muestra el id y recién ahí vacía el carrito. Si Firestore falla, el carrito se conserva y se muestra el error. Con el carrito vacío no se puede generar una orden.
+
+El carrito se guarda en `localStorage`, así no se pierde al recargar ni al iniciar sesión.
 
 ## Catálogo en pantalla
 
@@ -90,6 +92,29 @@ Copiá `.env.example` a `.env` y completá los valores de la app web de Firebase
 - `VITE_FIREBASE_APP_ID`
 
 En la consola de Firebase hay que activar Firestore, activar Authentication con email y contraseña, publicar las reglas de `firestore.rules` y cargar los productos en la colección `products`.
+
+## Rendimiento
+
+- Las vistas de detalle, carrito, checkout y login se cargan con `React.lazy` y `Suspense` (el loader está en `Layout`).
+- Firebase y React se separan en chunks propios (`vite.config.js`) para aprovechar la caché del navegador.
+- Las imágenes del catálogo usan `loading="lazy"` y `Item` está envuelto en `React.memo`.
+
+## Cargar los productos
+
+`scripts/products.json` tiene el catálogo inicial. Con el `.env` completo y Firestore en modo de prueba (o con escritura abierta un momento), corré:
+
+```bash
+npm run seed
+```
+
+Después publicá las reglas de `firestore.rules`, que bloquean la escritura de productos desde la app.
+
+## Despliegue en Vercel
+
+1. Importar el repositorio de GitHub en Vercel. Detecta Vite solo: build `npm run build`, salida `dist`.
+2. En **Settings → Environment Variables** cargar las seis variables `VITE_FIREBASE_*`.
+3. Desplegar. `vercel.json` redirige todas las rutas a `index.html`, así funcionan `/item/:id`, `/cart` o `/checkout` al recargar.
+4. En Firebase, **Authentication → Settings → Authorized domains**, agregar el dominio `*.vercel.app` del proyecto.
 
 ## Cómo ejecutarlo
 

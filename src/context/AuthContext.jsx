@@ -21,13 +21,13 @@ export function useAuth() {
 
 export function AuthProvider({ children }) {
   const [user, setUser] = useState(null)
-  const [loading, setLoading] = useState(true)
+  // Mientras Firebase verifica si hay una sesión guardada, loading es true.
+  const [loading, setLoading] = useState(Boolean(auth))
 
   useEffect(() => {
-    if (!auth) {
-      setLoading(false)
-      return undefined
-    }
+    if (!auth) return undefined
+
+    // onAuthStateChanged recupera la sesión al recargar la página.
 
     const unsubscribe = onAuthStateChanged(auth, (firebaseUser) => {
       setUser(firebaseUser)
@@ -39,7 +39,7 @@ export function AuthProvider({ children }) {
 
   const register = (email, password) => {
     if (!auth) {
-      return Promise.reject(new Error("Firebase no está configurado."))
+      return Promise.reject(new Error("La tienda no está conectada al servicio de cuentas."))
     }
 
     return createUserWithEmailAndPassword(auth, email, password)
@@ -47,7 +47,7 @@ export function AuthProvider({ children }) {
 
   const login = (email, password) => {
     if (!auth) {
-      return Promise.reject(new Error("Firebase no está configurado."))
+      return Promise.reject(new Error("La tienda no está conectada al servicio de cuentas."))
     }
 
     return signInWithEmailAndPassword(auth, email, password)

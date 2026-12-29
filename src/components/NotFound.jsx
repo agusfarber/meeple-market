@@ -4,9 +4,12 @@ function NotFound() {
   return (
     <section className="item-list-container">
       <h1>Página no encontrada</h1>
-      <p className="catalogo-estado">
-        <Link to="/">Volver al inicio</Link>
-      </p>
+      <div className="catalogo-estado">
+        <p>La dirección que buscás no existe.</p>
+        <Link className="boton" to="/">
+          Volver al inicio
+        </Link>
+      </div>
     </section>
   )
 }

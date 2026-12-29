@@ -1,13 +1,18 @@
+import { lazy } from "react"
 import { BrowserRouter, Route, Routes } from "react-router-dom"
 import { AuthProvider } from "./context/AuthContext"
 import { CartProvider } from "./context/CartContext"
 import Layout from "./components/Layout"
 import ItemListContainer from "./components/ItemListContainer"
-import ItemDetailContainer from "./components/ItemDetailContainer"
-import Cart from "./components/Cart"
-import Checkout from "./components/Checkout"
-import AuthForm from "./components/AuthForm"
-import NotFound from "./components/NotFound"
+
+// El catálogo se carga de entrada. El resto de las vistas se descargan
+// recién cuando el usuario entra a ellas (code splitting con React.lazy).
+// El <Suspense> que muestra el loader mientras tanto está en Layout.
+const ItemDetailContainer = lazy(() => import("./components/ItemDetailContainer"))
+const Cart = lazy(() => import("./components/Cart"))
+const Checkout = lazy(() => import("./components/Checkout"))
+const AuthForm = lazy(() => import("./components/AuthForm"))
+const NotFound = lazy(() => import("./components/NotFound"))
 
 function App() {
   return (

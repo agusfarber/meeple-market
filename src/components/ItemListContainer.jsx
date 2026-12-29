@@ -1,32 +1,41 @@
 import { useEffect, useState } from "react"
-import { useParams } from "react-router-dom"
+import { Link, useParams } from "react-router-dom"
 import { getProducts } from "../services/products"
 import ItemList from "./ItemList"
+import Loader from "./Loader"
 
 function ItemListContainer() {
   const { id } = useParams()
-  const [items, setItems] = useState([])
-  const [loading, setLoading] = useState(true)
-  const [error, setError] = useState(null)
+  const categoria = id ?? "todos"
+  // Se guarda para qué categoría es la respuesta: si no coincide con la
+  // de la URL, todavía se está cargando.
+  const [resultado, setResultado] = useState({ categoria: null, items: [], error: null })
 
   useEffect(() => {
-    const loadProducts = async () => {
-      try {
-        setLoading(true)
-        setError(null)
-        const data = await getProducts(id)
-        setItems(data)
-      } catch (err) {
-        console.error("Error cargando productos", err)
-        setError("No se pudieron cargar los productos.")
-      } finally {
-        setLoading(false)
-      }
+    let activo = true
+
+    getProducts(id)
+      .then((items) => {
+        if (activo) setResultado({ categoria, items, error: null })
+      })
+      .catch(() => {
+        if (activo) {
+          setResultado({
+            categoria,
+            items: [],
+            error: "No se pudieron cargar los productos. Probá recargar la página.",
+          })
+        }
+      })
+
+    // Si el usuario cambia de categoría antes de que llegue la respuesta,
+    // se ignora el resultado viejo.
+    return () => {
+      activo = false
     }
+  }, [id, categoria])
 
-    loadProducts()
-  }, [id])
-
+  const loading = resultado.categoria !== categoria
   const titulo = id
     ? id.charAt(0).toUpperCase() + id.slice(1)
     : "¡Bienvenidos a Meeple Market!"
@@ -34,14 +43,22 @@ function ItemListContainer() {
   return (
     <section className="item-list-container">
       <h1>{titulo}</h1>
+      {!id && (
+        <p className="catalogo-bajada">Juegos de mesa para cada tipo de mesa.</p>
+      )}
       {loading ? (
-        <p className="catalogo-estado">Cargando productos...</p>
-      ) : error ? (
-        <p className="catalogo-estado">{error}</p>
-      ) : items.length === 0 ? (
-        <p className="catalogo-estado">No hay productos en esta categoría.</p>
+        <Loader texto="Cargando productos..." />
+      ) : resultado.error ? (
+        <p className="catalogo-estado mensaje-error">{resultado.error}</p>
+      ) : resultado.items.length === 0 ? (
+        <div className="catalogo-estado">
+          <p>No hay productos en esta categoría.</p>
+          <Link className="boton" to="/">
+            Ver todo el catálogo
+          </Link>
+        </div>
       ) : (
-        <ItemList items={items} />
+        <ItemList items={resultado.items} />
       )}
     </section>
   )

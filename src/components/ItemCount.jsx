@@ -1,10 +1,10 @@
 import { useState } from "react"
 
-function ItemCount({ stock, onAdd }) {
-  const [cantidad, setCantidad] = useState(0)
+function ItemCount({ stock, onAdd, initial = 1 }) {
+  const [cantidad, setCantidad] = useState(Math.min(initial, stock))
 
   const restar = () => {
-    setCantidad((prev) => (prev > 0 ? prev - 1 : prev))
+    setCantidad((prev) => (prev > 1 ? prev - 1 : prev))
   }
 
   const sumar = () => {
@@ -12,22 +12,33 @@ function ItemCount({ stock, onAdd }) {
   }
 
   const agregar = () => {
-    if (cantidad === 0) return
+    if (cantidad < 1 || cantidad > stock) return
     onAdd(cantidad)
-    setCantidad(0)
   }
 
   return (
     <div className="item-count">
-      <button type="button" onClick={restar} disabled={cantidad === 0}>
-        −
-      </button>
-      <span>{cantidad}</span>
-      <button type="button" onClick={sumar} disabled={cantidad >= stock}>
-        +
-      </button>
-      <button type="button" onClick={agregar} disabled={cantidad === 0}>
-        Agregar
+      <div className="item-count-selector">
+        <button
+          type="button"
+          onClick={restar}
+          disabled={cantidad <= 1}
+          aria-label="Restar una unidad"
+        >
+          −
+        </button>
+        <span aria-live="polite">{cantidad}</span>
+        <button
+          type="button"
+          onClick={sumar}
+          disabled={cantidad >= stock}
+          aria-label="Sumar una unidad"
+        >
+          +
+        </button>
+      </div>
+      <button type="button" className="boton" onClick={agregar}>
+        Agregar al carrito
       </button>
     </div>
   )
